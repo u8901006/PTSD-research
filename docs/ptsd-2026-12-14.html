@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PTSD Research Daily &middot; 創傷後壓力研究日報 &middot; 2026年12月14日</title>
+<meta name="description" content="2026年12月14日 PTSD 創傷後壓力研究日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .footer-links { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .footer-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .footer-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .footer-link .link-icon { font-size: 28px; flex-shrink: 0; }
+  .footer-link .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .footer-link .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>PTSD Research Daily &middot; 創傷後壓力研究日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月14日</span>
+        <span class="badge badge-count">📊 27 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日研究動態</h2>
+    <p class="summary-text">今日PTSD研究呈現跨領域整合趨勢：針對特殊人群（如孕婦、軍人、兒童）的創傷介入效果評估、神經生物學機制探討（如 DLPFC、amygdala 空間模式、睡眠影響情感泛化）以及社會決定因素（如貧窮、歧視）與PTSD 的關聯成為焦點。EMDR 與認知處理治療的比較有效性、數位介入（如 ICTI）的可行性及療程依從性，以及創傷診斷工具（如簡版 PCL-5、AACE Scale）的驗證與應用是關鍵發展。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#1</span>
+      <span class="emoji-icon">🧠</span>
+      <span class="utility-high">高實用性</span>
+    </div>
+    <h3>Trauma-Focused Psychodynamic Therapy vs STAIR Narrative Therapy in Adults With Posttraumatic Stress Disorder Related to Childhood Maltreatment: The ENHANCE Randomized Clinical Trial</h3>
+    <p class="journal-source">JAMA psychiatry &middot; Trauma-Focused Psychodynamic Therapy vs STAIR Narrative Therapy in Adults With Posttraumatic Stress Disorder Related to Childhood Maltreatment: The ENHANCE Randomized Clinical Trial</p>
+    <p>TFP-DT 在 PTSD-CM 治療中證實非劣於 STAIR 物語治療，兩者效果大小相同，為創傷相關心理治療的重要選項。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人創傷相關心理創傷（CTM）患者</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">創傷焦點心理動力治療 vs STAIR 物語治療</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">STAIR 物語治療 vs 等待清單對照</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">CAPS-5 評分降低，證實 TFP-DT 非劣效</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">心理治療</span><span class="tag">PTSD</span><span class="tag">複雜性PTSD</span><span class="tag">治療</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43159061/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#2</span>
+      <span class="emoji-icon">⚠️</span>
+      <span class="utility-mid">中實用性</span>
+    </div>
+    <h3>The application of eye movement desensitization and reprocessing (EMDR) therapy for persons with panic disorder: a status update</h3>
+    <p class="journal-source">Expert review of neurotherapeutics &middot; The application of eye movement desensitization and reprocessing (EMDR) therapy for persons with panic disorder: a status update</p>
+    <p>EMDR 僅適用於創傷後壓力症，證據不支持其用於驚恐症，臨床需知會患者其非循證醫學用法。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">驚恐症患者</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">EMDR 治療</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">標準驚恐症治療</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">未證實 EMDR 對驚恐症有效，不建議使用</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">EMDR</span><span class="tag">PTSD</span><span class="tag">驚恐症</span><span class="tag">心理治療</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43181981/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#3</span>
+      <span class="emoji-icon">👶</span>
+      <span class="utility-high">高實用性</span>
+    </div>
+    <h3>Fertility and reproductive outcomes among women with psychiatric disorders: A population-based cohort study in Taiwan</h3>
+    <p class="journal-source">Psychological medicine &middot; Fertility and reproductive outcomes among women with psychiatric disorders: A population-based cohort study in Taiwan</p>
+    <p>精神疾患女性生育率顯著降低，PTSD 群體孕率最高，凸顯需提供針對性生殖健康支持。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">有精神疾病診斷的臺灣婦女</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無精神疾病婦女</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">生育率、妊娠率、分娩率降低，PTSD 群體特定診斷下流產率升高</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">流行病學</span><span class="tag">PTSD</span><span class="tag">婦科</span><span class="tag">生殖健康</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43182224/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#4</span>
+      <span class="emoji-icon">📊</span>
+      <span class="utility-mid">中實用性</span>
+    </div>
+    <h3>The late positive potential to visual emotional stimuli in posttraumatic stress disorder: A systematic review and meta-analysis</h3>
+    <p class="journal-source">Journal of affective disorders &middot; The late positive potential to visual emotional stimuli in posttraumatic stress disorder: A systematic review and meta-analysis</p>
+    <p>LPP 在 PTSD 中無一致異常，提醒研究需考慮症狀類別與個體差異，因為變異性高。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">PTSD 診斷個體或有 PTSS 者</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">LPP 幅度無顯著 pooled effect， Heterogeneity 大</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">神經影像</span><span class="tag">PTSD</span><span class="tag">生物標記</span><span class="tag">評估測量</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43172446/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#5</span>
+      <span class="emoji-icon">🧠</span>
+      <span class="utility-high">高實用性</span>
+    </div>
+    <h3>Graph theory and functional connectivity neural correlates associated with cognitive processing therapy in posttraumatic stress disorder</h3>
+    <p class="journal-source">Psychiatry research &middot; Graph theory and functional connectivity neural correlates associated with cognitive processing therapy in posttraumatic stress disorder</p>
+    <p>CPT 治療與預後症狀改善相關的腦功能連結變化，證實了其神經生物學基礎與網絡調節機制。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">PTSD 患者</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">認知處理治療</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">健康對照</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">DAN、VN、SN 節點 eccentricity 變化與症狀/生理改善相關</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">神經影像</span><span class="tag">CPT</span><span class="tag">PTSD</span><span class="tag">治療</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43172009/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#6</span>
+      <span class="emoji-icon">🚑</span>
+      <span class="utility-mid">中實用性</span>
+    </div>
+    <h3>Injury severity, post-traumatic stress disorder, and resilience among road traffic injury survivors</h3>
+    <p class="journal-source">Journal of injury &amp; violence research &middot; Injury severity, post-traumatic stress disorder, and resilience among road traffic injury survivors: a prospective four-month follow-up study</p>
+    <p>傷勢嚴重度與創傷症狀初期相關，但四月後無顯著預測意義，彈性隨時間增強，提倡創傷後成長觀點。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">道路交通傷害生存者</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">ISS 與 IES-R、CD-RISC 的動態變化軌跡</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">PTSD</span><span class="tag">彈性</span><span class="tag">前瞻性研究</span><span class="tag">傷害</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43180484/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#7</span>
+      <span class="emoji-icon">🏃</span>
+      <span class="utility-mid">中實用性</span>
+    </div>
+    <h3>Multi-ancestry phenotypic and genetic analyses demonstrate a pervasive role of physical activity in mental health</h3>
+    <p class="journal-source">Molecular psychiatry &middot; Multi-ancestry phenotypic and genetic analyses demonstrate a pervasive role of physical activity in mental health</p>
+    <p>體力活動與包括 PTSD 在內的多種精神疾病負面相關，支持其作為可改變的保護因子。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">多民族族群</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">體力活動</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">負向關聯，18 個坐遺傳位點與精神病性性狀共位化</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">神經生物學</span><span class="tag">PTSD</span><span class="tag">生活方式</span><span class="tag">預防</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43155137/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#8</span>
+      <span class="emoji-icon">🌉</span>
+      <span class="utility-high">高實用性</span>
+    </div>
+    <h3>Rising against the Trauma From Identity-Based Discrimination and Exclusion (TIDE): A framework for identity-based trauma and healing</h3>
+    <p class="journal-source">Psychological trauma : theory, research, practice and policy &middot; Rising against the Trauma From Identity-Based Discrimination and Exclusion (TIDE): A framework for identity-based trauma and healing</p>
+    <p>提出 TIDE-RISE 框架，將身份導向的歧視視為創傷來源，擴展了 PTSD 診斷的文化與結構性理解。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">經歷身份導向歧視與排斥者</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">TIDE-RISE 框架</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統事件基礎創傷模型</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">概念模型，闡述累積性傷害與韌性機制</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">PTSD</span><span class="tag">複雜性PTSD</span><span class="tag">社會決定因素</span><span class="tag">文化創傷</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43165323/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">👩‍💼</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>Professional competencies and quality of life among care workers supporting older people at the end of life</h3>
+    <p class="journal-source">Geriatric nursing (New York, N.Y.)</p>
+    <p>照護者專業能力與專業品質相關，反映制度資源而非個人屬性。</p>
+    <div class="card-footer">
+      <span class="tag">治療</span><span class="tag">職業健康</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43179815/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">👶</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>Factors associated with self-identified perinatal trauma in an Australian cross-sectional study: the PEARL study</h3>
+    <p class="journal-source">Midwifery</p>
+    <p>產前創傷經驗普遍，與 perceived pressure、disrespectful care 相關，呼籲創傷知情照護。</p>
+    <div class="card-footer">
+      <span class="tag">PTSD</span><span class="tag">產科</span><span class="tag">創傷知情照護</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43179651/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🧠</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>Intolerance of Uncertainty Mediates the Effect of Dorsolateral Prefrontal Cortex Spontaneous Activity on Posttraumatic Stress Symptoms Following COVID-19</h3>
+    <p class="journal-source">Depression and anxiety</p>
+    <p>COVID-19 期間 PTSS 与左 DLPFC 活動經 IU 中介，提供新的神經生物學路徑。</p>
+    <div class="card-footer">
+      <span class="tag">神經生物學</span><span class="tag">PTSD</span><span class="tag">機制研究</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43178337/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🧠</span>
+      <span class="utility-low utility-sm">低</span>
+    </div>
+    <h3>Spatial similarity between spontaneous fluctuations and threat-related neural signatures in the amygdala</h3>
+    <p class="journal-source">Brain structure &amp; function</p>
+    <p>靜息態 amydala 模式與威脅面部辨識有空間對應，支持恐懼痕跡在大腦中持久存在。</p>
+    <div class="card-footer">
+      <span class="tag">神經影像</span><span class="tag">PTSD</span><span class="tag">神經生物學</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43173317/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🧪</span>
+      <span class="utility-low utility-sm">低</span>
+    </div>
+    <h3>Hippocampal proteasome inhibitors trigger avoidance relapse after extinction-memory reactivation</h3>
+    <p class="journal-source">Neuropharmacology</p>
+    <p>抑制蛋白酶會在消滅記憶重激活後誘發復歸，揭示了 PTSD 治療中記憶穩固的神學機制。</p>
+    <div class="card-footer">
+      <span class="tag">治療</span><span class="tag">PTSD</span><span class="tag">機制研究</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43172619/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🌎</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>Climate-related exposures, maternal physical and psychological outcomes, and community-focused adaptation strategies: a scoping review</h3>
+    <p class="journal-source">BMJ open</p>
+    <p>氣候暴露與產婦心理健康（包括 PTSD）相關，但社區適應策略研究不足。</p>
+    <div class="card-footer">
+      <span class="tag">PTSD</span><span class="tag">環境健康</span><span class="tag">流行病學</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43172759/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">📄</span>
+      <span class="utility-low utility-sm">已列入 top_picks，此處略過重複</span>
+    </div>
+    <h3>Multi-ancestry phenotypic and genetic analyses demonstrate a pervasive role of physical activity in mental health</h3>
+    <p class="journal-source">Molecular psychiatry</p>
+    <p>體力活動對心理健康有廣譜保護作用，包括 PTSD。</p>
+    <div class="card-footer">
+      <span class="tag">預防</span><span class="tag">生活方式</span>
+      <a href="#" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🌀</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>The role of psychological flexibility, perinatal health literacy, postpartum self-care, and perceived social support in the mental health of women who experienced perinatal loss: A cross-lagged panel network analysis</h3>
+    <p class="journal-source">Psychological medicine</p>
+    <p>資源與症狀雙向影響，早期針對情緒穩定與家庭支持為關鍵干預時機。</p>
+    <div class="card-footer">
+      <span class="tag">PTSD</span><span class="tag">產後</span><span class="tag">網路分析</span><span class="tag">心理彈性</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43170294/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">📏</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>Duluth Resilience Project: The Development and Preliminary Validation of the Adaptive and Adverse Childhood Experiences (AACE) Scale: A Cross-Sectional Survey Study</h3>
+    <p class="journal-source">Journal of child &amp; adolescent trauma</p>
+    <p>AACE Scale 驗證，同時量測正向與負向童年經驗，提升創傷評估的深度。</p>
+    <div class="card-footer">
+      <span class="tag">評估測量</span><span class="tag">PTSD</span><span class="tag">兒童創傷</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43146067/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🏫</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>Effectiveness of Cognitive Behavioral Intervention for Trauma in Schools (CBITS) for Reducing PTSD: A Systematic Review and Meta-Analysis</h3>
+    <p class="journal-source">Journal of child &amp; adolescent trauma</p>
+    <p>CBITS 在減少青少年 PTSD 症狀方面顯示小到中等效果，但在異質性與不確定性需謹慎解讀。</p>
+    <div class="card-footer">
+      <span class="tag">心理治療</span><span class="tag">PTSD</span><span class="tag">兒童</span><span class="tag">校園介入</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43146029/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">📊</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>Adolescent Post-Traumatic Stress Symptoms and Hair Cortisol Concentrations: The Role of Resilience</h3>
+    <p class="journal-source">Developmental psychobiology</p>
+    <p> resilience 在 PTSS 與 體髒醇濃度之間起中介調節作用，高彈性者皮質醇釋放呈劑量響應。</p>
+    <div class="card-footer">
+      <span class="tag">神經生物學</span><span class="tag">PTSD</span><span class="tag">青少年</span><span class="tag">彈性</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43108720/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🌀</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>Assessing the Clinical Applicability of Narrative Exposure Therapy in Psychosis and Comorbid PTSD: A Repeated Measures Study</h3>
+    <p class="journal-source">Journal of trauma &amp; dissociation</p>
+    <p>NET 在 SSD+PTSD 群體中可行，70% 於追蹤後不再符合 PTSD 診斷，症狀顯著減少。</p>
+    <div class="card-footer">
+      <span class="tag">治療</span><span class="tag">PTSD</span><span class="tag">Psychosis</span><span class="tag">解離</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43146847/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">✂️</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>Validation of abbreviated four- and eight-item versions of the PTSD Checklist 5 in a traumatically injured Black sample</h3>
+    <p class="journal-source">Psychological assessment</p>
+    <p>簡版 PCL-5 在黑人創傷生存者中驗證有效，可作為快速篩查工具。</p>
+    <div class="card-footer">
+      <span class="tag">評估測量</span><span class="tag">PTSD</span><span class="tag">少數族群</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43147589/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🤝</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>Prenatal social support buffers the impact of posttraumatic stress disorder symptoms on parenting quality</h3>
+    <p class="journal-source">Journal of family psychology</p>
+    <p>產前社會支持可緩衝產後 PTSD 對親職品質的負面影響，提倡擴大支援網絡。</p>
+    <div class="card-footer">
+      <span class="tag">PTSD</span><span class="tag">親職</span><span class="tag">社會支持</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43147608/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">💬</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>Talking with Children About war: Considering how, what, and in Which Context</h3>
+    <p class="journal-source">Journal of child &amp; adolescent trauma</p>
+    <p>家長戰爭對話方式影響孩童調適，避戰議議與孩童困擾相關。</p>
+    <div class="card-footer">
+      <span class="tag">兒童創傷</span><span class="tag">家長指導</span><span class="tag">PTSD</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43128624/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🌍</span>
+      <span class="utility-low utility-sm">低</span>
+    </div>
+    <h3>Burden of mental illness in sub-Saharan Africa: a narrative review of challenges and solutions</h3>
+    <p class="journal-source">International health</p>
+    <p>SSA 地區精神疾病負擔沉重，資源極度不足，呼籲任務共享與文化適應干預。</p>
+    <div class="card-footer">
+      <span class="tag">流行病學</span><span class="tag">全球心理健康</span><span class="tag">資源有限</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43152684/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🚑</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>Concussion Care Seeking Among Navy and Marine Corps Service Members</h3>
+    <p class="journal-source">The Journal of head trauma rehabilitation</p>
+    <p>PTSD 症狀與低睡眠質量增加未尋求腦震盪護理的風險，呼籲整體健康照護方案。</p>
+    <div class="card-footer">
+      <span class="tag">PTSD</span><span class="tag">軍人</span><span class="tag">護理行為</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43167963/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">💊</span>
+      <span class="utility-low utility-sm">低</span>
+    </div>
+    <h3>Ursolic acid attenuates PTSD-like behaviors and alters amygdalar TNF and IFN-γ signaling in mice subjected to single prolonged stress</h3>
+    <p class="journal-source">Life sciences</p>
+    <p>天然化合物 UA 在小鼠 SPS 模型中改善 PTSD 症狀，涉及神經炎症通路。</p>
+    <div class="card-footer">
+      <span class="tag">藥物治療</span><span class="tag">PTSD</span><span class="tag">動物研究</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43166593/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">⚙️</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>Adaptive DBS in psychiatric diseases: technologies, biomarkers, and translational challenges</h3>
+    <p class="journal-source">Neuroscience</p>
+    <p>aDBS 在 PTSD 治療中潛力大，但信號採集、隱私與臨轉挑戰仍多。</p>
+    <div class="card-footer">
+      <span class="tag">生物標記</span><span class="tag">PTSD</span><span class="tag">神經調節</span><span class="tag">DBS</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43148753/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+      <span class="topic-name">治療</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">22</span>
+    </div>
+<div class="topic-row">
+      <span class="topic-name">PTSD</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:82%"></div></div>
+      <span class="topic-count">18</span>
+    </div>
+<div class="topic-row">
+      <span class="topic-name">神經生物學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:68%"></div></div>
+      <span class="topic-count">15</span>
+    </div>
+<div class="topic-row">
+      <span class="topic-name">評估測量</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">11</span>
+    </div>
+<div class="topic-row">
+      <span class="topic-name">流行行</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:45%"></div></div>
+      <span class="topic-count">10</span>
+    </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">PTSD</span><span class="keyword">心理治療</span><span class="keyword">神經生物學</span><span class="keyword">流行病學</span><span class="keyword">兒童創傷</span><span class="keyword">社會決定因素</span><span class="keyword">數位健康</span><span class="keyword">EMDR</span><span class="keyword">認知處理治療</span><span class="keyword">生物標記</span></div></div>
+
+  <div class="footer-links">
+    <a href="https://www.leepsyclinic.com/" class="footer-link" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="footer-link" target="_blank">
+      <span class="link-icon">📬</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="footer-link" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-name">Buy me a coffee</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/PTSD-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
