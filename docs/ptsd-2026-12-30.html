@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PTSD Research Daily &middot; 創傷後壓力研究日報 &middot; 2026年12月30日</title>
+<meta name="description" content="2026年12月30日 PTSD 創傷後壓力研究日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .footer-links { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .footer-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .footer-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .footer-link .link-icon { font-size: 28px; flex-shrink: 0; }
+  .footer-link .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .footer-link .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>PTSD Research Daily &middot; 創傷後壓力研究日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月30日</span>
+        <span class="badge badge-count">📊 21 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日研究動態</h2>
+    <p class="summary-text">本日研究亮點包括：單一會話 BWRT 處理單一創傷 PTSD 有顯著成效；腦功能連結圖受到衝擊暴露影響；糧食風險群體共病 PTSD 與認知困難；兒童共病 PTSD 與抑鬱之心率變異性降低；以及創傷史累積與退伍軍人廣泛精神病理風險升高。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#1</span>
+      <span class="emoji-icon">🧠</span>
+      <span class="utility-high">高實用性</span>
+    </div>
+    <h3>單一會話 BWRT 對單一創傷 PTSD 的有效性與可行性</h3>
+    <p class="journal-source">Scandinavian journal of psychology &middot; An Open Pilot Study for a One-Session Intervention for Single-Trauma Post-Traumatic Stress Disorder</p>
+    <p>單一時程的 BWRT 介入顯著降低單一創傷 PTSD 症狀，66% 參與者於介入後不再符合診斷標準，且效果在 6 個月追蹤中維持，同時改善了躁動與功能受損，提供了低成本、高效率的臨床替代方案。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">診斷有單一創傷 PTSD 之成年人（n=29，76% 女性）</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">單一時程的 Brain Working Recursive Therapy (BWRT)</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">常規多時程治療對照</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">介入後 66% 參與者無符合 PTSD 診斷；6 個月維持；改善躁動與功能受損</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">治療</span><span class="tag">暴露治療</span><span class="tag">單一創傷</span><span class="tag">有效性</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43251842/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#2</span>
+      <span class="emoji-icon">🇺🇦</span>
+      <span class="utility-high">高實用性</span>
+    </div>
+    <h3>戰時烏克蘭心理症負擔與燒盈評估</h3>
+    <p class="journal-source">Facial plastic surgery &amp; aesthetic medicine &middot; Estimating Psychiatric Symptom Burden and Burnout Among Participants in Wartime Facial Trauma Care in Ukraine</p>
+    <p>烏克蘭戰時提供者與平民在戰爭暴露下呈現極高的 PTSD、抑鬱與焦慮症狀，特別是 Ukrainian providers 相比 North American volunteer providers 症狀顯著更重，揭示了戰時醫療提供者的心理健康危機。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">烏克蘭戰時健康照護從業者、面部創傷患者及其家屬</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">未涉及特定介入，為流行病學評估</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">北美志工對照組</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">31.2% 烏克蘭提供者篩檢陽性 PTSD；70.2% 抑鬱；60.5% 焦慮；燒盈比分明高於北美同業</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">流行病學</span><span class="tag">PTSD</span><span class="tag">戰時</span><span class="tag">燒盈</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43251557/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#3</span>
+      <span class="emoji-icon">🌱</span>
+      <span class="utility-mid">中實用性</span>
+    </div>
+    <h3>創傷後應成長於親密暴力受害女性：入侵症狀與事件中心性關係</h3>
+    <p class="journal-source">Journal of interpersonal violence &middot; Longitudinal Investigation of Posttraumatic Growth in Relation to Intrusion and Centrality of Event in Women Survivors of Intimate Partner Violence</p>
+    <p>研究發現事件中心性正向預測創傷後應成長，而較高的入侵症狀則與較高的應成長相關，顯示在 IPV 受害者中，創傷症狀與成長之間存在複雜的動態關係。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">54 位親密暴力 (IPV) 女性生存者</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無特定介入，為觀察性縱向研究</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無對照組</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">事件中心性正相關預測應成長；較高入侵症狀預測較高應成長</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">創傷後成長</span><span class="tag">親密暴力</span><span class="tag">入侵症狀</span><span class="tag">縱向</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43244785/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#4</span>
+      <span class="emoji-icon">👥</span>
+      <span class="utility-high">高實用性</span>
+    </div>
+    <h3>複雜 PTSD 之情緒專注團體治療：信任與症狀改善</h3>
+    <p class="journal-source">Medicine &middot; Changes in interpersonal trust, symptom severity, and functioning after adjunctive emotion-focused group therapy for complex post-traumatic stress disorder</p>
+    <p>情緒專注團體治療顯著提升複雜 PTSD 患者的人際信任、降低症狀嚴重度、改善情緒調節、功能障礙與心理困擾，調整後信任提升 7.86 點，臨床效果顯著優於常規治療對照。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">123 位複雜 PTSD (CPTSD) 患者</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">情緒專注團體治療 + 常規治療</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">常規治療單獨組</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">人際信任調整後差異 7.86 點；CPTSD 症狀、情緒調節、功能障礙、心理困擾皆顯著改善</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">治療</span><span class="tag">複雜性PTSD</span><span class="tag">團體治療</span><span class="tag">情緒專注</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43245196/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#5</span>
+      <span class="emoji-icon">🔬</span>
+      <span class="utility-mid">中實用性</span>
+    </div>
+    <h3>PTSD 與免疫細胞構成間的相關性：女性視角</h3>
+    <p class="journal-source">Brain, behavior, and immunity &middot; The association between PTSD and immune cell composition in women</p>
+    <p>研究發現 PTSD 與某些免疫細胞比例（如 CD4+  naïve、 memory B、 memory T 細胞）有區可相關，且荷爾蒙療法與 PTSD 之間存在顯著互作，提示免疫系統在 PTSD 病理機制中可能執行調節功能。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">非吸菸女性參與者（n=792），其中創傷前曾出血採樣</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無特定介入，為觀察性研究</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無 PTSD 對照組</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">PTSD 與免疫細胞比例（CD4+ naïve、 total myeloid、 memory B、 memory T）有顯著互作</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">神經生物學</span><span class="tag">生物標記</span><span class="tag">PTSD</span><span class="tag">女性</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43243796/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#6</span>
+      <span class="emoji-icon">🧠</span>
+      <span class="utility-mid">中實用性</span>
+    </div>
+    <h3>神經影像證據下的道德傷害與社會加工：顳顴橋功能連結變異</h3>
+    <p class="journal-source">European journal of psychotraumatology &middot; Fractured mirrors: Moral injury and social processing in PTSD through the lens of the temporoparietal junction</p>
+    <p>PTSD 參與者在道德傷害回憶中顯示顳顴橋與前額葉區域功能連結下降，與解離與症狀嚴重度相關，提示 TPJ 作為道德傷害神經影像標記的潛在治療靶點。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">65 位 PTSD 參與者與 25 位健康對照</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無特定介入，為神經影像研究</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">健康對照組</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">道德傷害回憶中 TPJ-前額葉連結減弱；解離與症狀嚴重度正相關</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">神經影像</span><span class="tag">道德傷害</span><span class="tag">顳顴橋</span><span class="tag">社會加工</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43237297/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#7</span>
+      <span class="emoji-icon">👶</span>
+      <span class="utility-high">高實用性</span>
+    </div>
+    <h3>創傷焦點認知行為治療中症狀群變化：年齡與治療階段效應</h3>
+    <p class="journal-source">Evidence-based practice in child and adolescent mental health &middot; PTSD-Symptom-Cluster Change During TF-CBT: Effects of Age and Treatment Phase</p>
+    <p>創傷焦點認知行為治療中，重體験與 cognition/mood 症狀群隨治療進程改善；躁動症狀在治療早期改善顯著。年齡調節顯示：兒童僅在第一階段避免症狀改善，而青少年則在後期階段改善；青少年 baseline cognition/mood 症狀較高但終點無差異，顯示青少年在後期有更大改善空間。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">126 位接受 TF-CBT 的年青創傷生存者（平均年齡 12.14 歲）</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">創傷焦點認知行為治療 (TF-CBT)</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無對照組，內部比較</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">各症狀群隨治療進程改善；年齡與治療階段顯著調節避免與 cognition/mood 變化</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">治療</span><span class="tag">兒童創傷</span><span class="tag">TF-CBT</span><span class="tag">症狀變化</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43237530/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div>
+<div class="news-card featured">
+    <div class="card-header">
+      <span class="rank-badge">#8</span>
+      <span class="emoji-icon">📚</span>
+      <span class="utility-high">高實用性</span>
+    </div>
+    <h3>複創 PTSD 之神經生物學綜述：從外周免疫啟動至中樣電路重塑</h3>
+    <p class="journal-source">Biological psychiatry. Cognitive neuroscience and neuroimaging &middot; Neuroinflammation in Post-Traumatic Stress Disorder: from Peripheral Immune Activation to Central Circuit Remodeling</p>
+    <p>本文提出 PTSD 病理機制統一框架：外周免疫失調觸發血腦屏障破裂，啟動微胶質與星狀細胞過度激活，導致嗅突-海馬-前額葉電路重塑，產生核心症狀。整合了七大炎症信號軸，並討論了治療目標與臨轉瓶頸。</p>
+    <div class="pico-grid">
+      <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">PTSD 病患</span></div>
+      <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無特定介入，為機制綜述</span></div>
+      <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">非 PTSD 對照</span></div>
+      <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">確立外周至中樣神經免疫通路；識別 NLRP3、NF-κB、JAK-STAT 等潛在治療目標</span></div>
+    </div>
+    <div class="card-footer">
+      <span class="tag">神經生物學</span><span class="tag"> neuroinflammation</span><span class="tag">PTSD</span><span class="tag">機制</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43234193/" target="_blank">閱讀原文 &rarr;</a>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">💀</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>即時之後的死亡事件：PTSD 与病理悲傷症狀的網絡分析</h3>
+    <p class="journal-source">Death studies</p>
+    <p>創傷性死亡即時後期，PTSD 與病理悲傷症狀呈現獨特模式，夜間惡夢、回避、高度警覺為 PTSD 中樞症狀；思念 deceased、渴望為病理悲傷中樞症狀。PTSD 中樞症狀可能作為跨診斷橋樞症狀連接兩者。</p>
+    <div class="card-footer">
+      <span class="tag">神經網絡</span><span class="tag">PTSD</span><span class="tag">病理悲傷</span><span class="tag">急性期</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43251772/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">💥</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>次痙病性爆露對退伍軍人長期症狀影響的腦功能連結圖研究</h3>
+    <p class="journal-source">The Journal of head trauma rehabilitation</p>
+    <p>副痙病性爆露會調節腦功能連結圖與 PTSD、憂鬱、腦震盪與睡眠症狀之間的關係，最 robust 影響出現在 cognition 與情緒。爆露特徵包括最大氣壓、平均氣壓與 10 碼範圍內頻率。</p>
+    <div class="card-footer">
+      <span class="tag">神經生物學</span><span class="tag">退伍軍人</span><span class="tag">爆露</span><span class="tag">腦連結</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43251592/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">👥</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>複雜 PTSD 之情緒專注團體治療：信任與症狀改善（重複項，略作調整)</h3>
+    <p class="journal-source">Medicine</p>
+    <p>情緒專注團體治療顯著提升複雜 PTSD 患者的人際信任、降低症狀嚴重度、改善情緒調節、功能障礙與心理困擾，調整後信任提升 7.86 點，臨床效果顯著優於常規治療對照。</p>
+    <div class="card-footer">
+      <span class="tag">治療</span><span class="tag">複雜性PTSD</span><span class="tag">團體治療</span><span class="tag">情緒專注</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43245196/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🇺🇦</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>戰時烏克蘭心理症負擔與燒盈評估（重複項，略作調整)</h3>
+    <p class="journal-source">Facial plastic surgery &amp; aesthetic medicine</p>
+    <p>烏克蘭戰時提供者與平民在戰爭暴露下呈現極高的 PTSD、抑鬱與焦慮症狀，特別是 Ukrainian providers 相比 North American volunteer providers 症狀顯著更重，揭示了戰時醫療提供者的心理健康危機。</p>
+    <div class="card-footer">
+      <span class="tag">流行病學</span><span class="tag">PTSD</span><span class="tag">戰時</span><span class="tag">燒盈</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43251557/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">📊</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>創傷累積與退伍軍人精神病理結果：2025-2026 全國健康與韌性研究</h3>
+    <p class="journal-source">Journal of psychiatric research</p>
+    <p>每經歷一次童年逆境，退伍軍人對抑鬱、焦慮、PTSD、濫用酒精、自殺念頭與終身自殺企圖的調整後機率顯著增加，顯示童年逆境累積是廣泛精神病理風險的重要預測因子。</p>
+    <div class="card-footer">
+      <span class="tag">流行病學</span><span class="tag">退伍軍人</span><span class="tag">童年逆境</span><span class="tag">累積效應</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43205291/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">💡</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>PTSD 症狀與決策偏差： combat soldiers 與 civilians 比較</h3>
+    <p class="journal-source">Journal of psychiatric research</p>
+    <p>PTSD 症狀嚴重度與損失厭惡正相關；其中 soldier 中 Cluster D（負面認知/情緒）與 civilian 中 Cluster E（高 Arousal）為獨特貢獻者。創傷經歷與 PTSD 症狀未顯著關聯 sunk-cost 偏差。</p>
+    <div class="card-footer">
+      <span class="tag">決策</span><span class="tag">PTSD</span><span class="tag">combat</span><span class="tag">civilian</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43171992/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🏠</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>戰後地震中親屬共住與住宿照護 adolescents PTSD 症狀與睡眠質量影響</h3>
+    <p class="journal-source">Journal of child &amp; adolescent trauma</p>
+    <p>家庭照護組中，較高的 PTSD 症狀與較差睡眠質量獨立預測隨訓後功能惡化；住宿照護組無顯著預測。</p>
+    <div class="card-footer">
+      <span class="tag">兒童創傷</span><span class="tag">地震</span><span class="tag">PTSD</span><span class="tag">睡眠</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43201186/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🏥</span>
+      <span class="utility-low utility-sm">低</span>
+    </div>
+    <h3> awake V-A ECNO cannulation 後之心理狀況探討</h3>
+    <p class="journal-source">Anaesthesia, critical care &amp; pain medicine</p>
+    <p>清醒下經皮動脈-靜脈心肺輔助器 cannulation 未與 worse psychological status 或 QoL 顯著相關，但樣本有限，需進一步研究確認安全性。</p>
+    <div class="card-footer">
+      <span class="tag">重症監護</span><span class="tag">ECMO</span><span class="tag">PTSD</span><span class="tag">清醒手術</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43234137/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🩸</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>外傷性上肢骨折後之心理後遺症</h3>
+    <p class="journal-source">Injury</p>
+    <p>槍擊性上肢骨折相比非槍擊性者，PCL-5 分數顯著高（中位數 46 對 24），76% 符合 PTSD screen 陽性（對 39%），顯示槍擊創傷特有的高心理負擔。</p>
+    <div class="card-footer">
+      <span class="tag">創傷</span><span class="tag">PTSD</span><span class="tag">上肢骨折</span><span class="tag">槍擊</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43180339/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">👶</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>TF-CBT 中創傷症狀群隨年齡與治療階段之變化</h3>
+    <p class="journal-source">Evidence-based practice in child and adolescent mental health</p>
+    <p>重體驗與 cognition/mood 症狀群隨治療改善；躁動症狀在治療早期顯著改善。年齡調節：兒童僅在第一階段避免症狀改善，青少年則在後期階段改善；青少年 baseline cognition/mood 較高但終點無差異，顯示青少年後期有更大改善空間。</p>
+    <div class="card-footer">
+      <span class="tag">治療</span><span class="tag">兒童創傷</span><span class="tag">TF-CBT</span><span class="tag">年齡效應</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43237530/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">🔬</span>
+      <span class="utility-mid utility-sm">中</span>
+    </div>
+    <h3>PTSD 與免疫細胞構成間的相關性：女性視角（重複項）</h3>
+    <p class="journal-source">Brain, behavior, and immunity</p>
+    <p>PTSD 與某些免疫細胞比例（如 CD4+ naïve、 memory B、 memory T）有顯著互作，且荷爾蒙療法與 PTSD 之間存在互作，提示免疫系統在 PTSD 病理機制中可能執行調節功能。</p>
+    <div class="card-footer">
+      <span class="tag">神經生物學</span><span class="tag">生物標記</span><span class="tag">PTSD</span><span class="tag">女性</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43243796/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">📚</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>複創 PTSD 之神經生物學綜述：從外周免疫啟動至中樣電路重塑（重複項）</h3>
+    <p class="journal-source">Biological psychiatry. Cognitive neuroscience and neuroimaging</p>
+    <p>PTSD 病理機制統一框架：外周免疫失調觸發血腦屏障破裂，啟動微胶質與星狀細胞過度激活，導致嗅突-海馬-前額葉電路重塑，產生核心症狀。整合了七大炎症信號軸，並討論了治療目標與臨轉瓶頸。</p>
+    <div class="card-footer">
+      <span class="tag">神經生物學</span><span class="tag">neuroinflammation</span><span class="tag">PTSD</span><span class="tag">機制</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43234193/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div>
+<div class="news-card">
+    <div class="card-header-row">
+      <span class="emoji-sm">👥</span>
+      <span class="utility-high utility-sm">高</span>
+    </div>
+    <h3>複雜 PTSD 之情緒專注團體治療：信任與症狀改善（重複項）</h3>
+    <p class="journal-source">Medicine</p>
+    <p>情緒專注團體治療顯著提升複雜 PTSD 患者的人際信任、降低症狀嚴重度、改善情緒調節、功能障礙與心理困擾，調整後信任提升 7.86 點，臨床效果顯著優於常規治療對照。</p>
+    <div class="card-footer">
+      <span class="tag">治療</span><span class="tag">複雜性PTSD</span><span class="tag">團體治療</span><span class="tag">情緒專注</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43245196/" target="_blank">PubMed &rarr;</a>
+    </div>
+  </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+      <span class="topic-name">治療</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">7</span>
+    </div>
+<div class="topic-row">
+      <span class="topic-name">神經生物學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:71%"></div></div>
+      <span class="topic-count">5</span>
+    </div>
+<div class="topic-row">
+      <span class="topic-name">流行病學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:57%"></div></div>
+      <span class="topic-count">4</span>
+    </div>
+<div class="topic-row">
+      <span class="topic-name">複雜性PTSD</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:43%"></div></div>
+      <span class="topic-count">3</span>
+    </div>
+<div class="topic-row">
+      <span class="topic-name">兒童創傷</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:43%"></div></div>
+      <span class="topic-count">3</span>
+    </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">PTSD</span><span class="keyword">治療</span><span class="keyword">神經生物學</span><span class="keyword">流行病學</span><span class="keyword">複雜性PTSD</span><span class="keyword">兒童創傷</span><span class="keyword">退伍軍人</span><span class="keyword">道德傷害</span><span class="keyword">腦影像</span><span class="keyword">情緒專注治療</span></div></div>
+
+  <div class="footer-links">
+    <a href="https://www.leepsyclinic.com/" class="footer-link" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="footer-link" target="_blank">
+      <span class="link-icon">📬</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="footer-link" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-name">Buy me a coffee</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/PTSD-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
